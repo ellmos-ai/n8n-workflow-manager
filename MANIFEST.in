@@ -7,7 +7,7 @@ include THIRD_PARTY_LICENSES.md
 include Dockerfile
 include RELEASE_GATE.md
 include SECURITY.md
-include TODO.md
+exclude TODO.md
 include config.example.json
 include docker-compose.yml
 include llms.txt
