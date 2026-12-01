@@ -20,7 +20,6 @@ class TestMetadataAndDocumentation(unittest.TestCase):
         self.llms_text = (ROOT / "llms.txt").read_text(encoding="utf-8")
         self.gitignore_text = (ROOT / ".gitignore").read_text(encoding="utf-8")
         self.ci_workflow_text = (ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
-        self.marketing_log_text = (ROOT / "MARKETING-LOG.txt").read_text(encoding="utf-8")
 
     def test_version_parity(self):
         """Verify 0.2.6 version parity across pyproject.toml, __init__.py, changelog and llms.txt."""
@@ -79,12 +78,19 @@ class TestMetadataAndDocumentation(unittest.TestCase):
             self.assertIn("open-bricks/open-bricks", readme, f"Umbrella pairing missing in {lang}")
 
     def test_security_policy_contract(self):
-        """Verify bilingual SECURITY.md contains SLAs, supported versions, and official contacts."""
+        """Verify bilingual SECURITY.md contains SLAs, supported versions, and the private reporting URL."""
         self.assertIn("0.2.x", self.security_text)
         self.assertIn("48 hours", self.security_text)
         self.assertIn("5 business days", self.security_text)
-        self.assertIn("security@open-bricks.org", self.security_text)
-        self.assertIn("security@ellmos.ai", self.security_text)
+        advisory_url = "https://github.com/ellmos-ai/n8n-workflow-manager/security/advisories/new"
+        self.assertEqual(self.security_text.count(advisory_url), 2)
+        for address in (
+            "security@open-bricks.org",
+            "security@ellmos.ai",
+            "support@lukasgeiger.com",
+            "lukas@open-bricks.org",
+        ):
+            self.assertNotIn(address, self.security_text)
         self.assertIn("48 Stunden", self.security_text)
         self.assertIn("5 Werktagen", self.security_text)
 
@@ -121,11 +127,9 @@ class TestMetadataAndDocumentation(unittest.TestCase):
         self.assertIn(".pytest_cache/", self.gitignore_text)
         self.assertIn(".mypy_cache/", self.gitignore_text)
 
-    def test_marketing_log_and_llms_txt_freshness(self):
-        """Verify MARKETING-LOG.txt and llms.txt are complete and up to date."""
-        self.assertIn("Pfad B", self.marketing_log_text)
-        self.assertIn("PyPI Distribution", self.marketing_log_text)
-        self.assertIn("2026-09-18", self.marketing_log_text)
+    def test_local_marketing_log_and_public_llms_txt(self):
+        """Keep the internal marketing log local and check the published agent guide."""
+        self.assertIn("/MARKETING-LOG.txt", self.gitignore_text.splitlines())
         self.assertIn("## Last-checked: 2026-11-02", self.llms_text)
         self.assertIn("210+ Pytest", self.llms_text)
 
