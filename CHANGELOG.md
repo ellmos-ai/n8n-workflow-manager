@@ -47,7 +47,7 @@
   - Added Sibling Tools & Ecosystem cross-linking matrix (`n8n-manager-mcp`, `ellmos-stack`, `ellmos-homebase-mcp`, `ellmos-controlcenter-mcp`, `open-bricks`).
   - Added local repository `MARKETING-LOG.txt` documenting discoverability audit and strategic recommendations.
 - **Enterprise Security Policy Hardening**:
-  - Upgraded `SECURITY.md` to bilingual standard (EN/DE) with supported versions table (`0.2.x`), binding 48-hour response SLA, 5-business-day triage commitment, and official umbrella disclosure contacts (`security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, `lukas@open-bricks.org`).
+  - Upgraded `SECURITY.md` to bilingual standard (EN/DE) with supported versions table (`0.2.x`), binding 48-hour response SLA, 5-business-day triage commitment, and a private disclosure procedure.
 - **CI/CD & Supply Chain Hardening**:
   - Added workflow concurrency with `cancel-in-progress: true` in `.github/workflows/tests.yml`.
   - Hardened `.gitignore` against multi-host synchronization conflicts, multi-agent lock files, and packaging/linter caches.
